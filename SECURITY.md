@@ -9,7 +9,10 @@
 
 ## Reporting a Vulnerability
 
-Responsible disclosure is appreciated. To report a security vulnerability, email [thomas@geens.be](mailto:thomas@geens.be).
+Please **do not open a public issue** for a security problem. Either:
+
+- use GitHub's [private vulnerability reporting](https://github.com/thomasgeens/terraform-provider-resourcenamingtool/security/advisories/new), or
+- email [thomas@geens.be](mailto:thomas@geens.be).
 
 Please include:
 

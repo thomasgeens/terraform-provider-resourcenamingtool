@@ -1,9 +1,11 @@
 # terraform-provider-resourcenamingtool
 
-[![CI](https://github.com/thomasgeens/terraform-provider-resourcenamingtool/actions/workflows/test.yaml/badge.svg)](https://github.com/thomasgeens/terraform-provider-resourcenamingtool/actions/workflows/test.yaml)
+[![CI](https://github.com/thomasgeens/terraform-provider-resourcenamingtool/actions/workflows/ci.yml/badge.svg)](https://github.com/thomasgeens/terraform-provider-resourcenamingtool/actions/workflows/ci.yml)
 [![Registry](https://img.shields.io/badge/Terraform_Registry-thomasgeens%2Fresourcenamingtool-blueviolet)](https://registry.terraform.io/providers/thomasgeens/resourcenamingtool/latest)
 
 Terraform provider that generates consistent, cloud-compliant resource names following Microsoft CAF, AWS WAF, and GCP naming conventions.
+
+> **This provider is moving.** Version 2 will be published as `secotron/resourcenamingtool` from the `SECOTRON/terraform-provider-resourcenamingtool` repository. It is not available yet. Version 1 stays here under `thomasgeens/resourcenamingtool`.
 
 ## Requirements
 
@@ -80,7 +82,7 @@ Full schema, component reference, and cloud-provider examples:
 
 ## Pre-release versions
 
-Pre-release builds (`beta`, `alpha`, `next`, `next-major`) are published to the Terraform Registry for early testing. Open-ended constraints like `~> 1.0` never select them — you must pin the exact version:
+Pre-release builds (for example `2.0.0-beta.1`) are published to the Terraform Registry for early testing. Open-ended constraints like `~> 1.0` never select them — you must pin the exact version:
 
 ```hcl
 terraform {
@@ -93,7 +95,7 @@ terraform {
 }
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md#pre-release) for how pre-release channels map to branches.
+See [CONTRIBUTING.md](CONTRIBUTING.md#releases) for how releases are cut.
 
 ## Contributing
 

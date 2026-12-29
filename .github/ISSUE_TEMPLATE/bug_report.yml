@@ -1,0 +1,29 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+      description: Include the full error message.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Configuration
+      description: Smallest HCL that reproduces it. Remove secrets and tenant-specific values.
+      render: hcl
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Versions
+      description: Terraform or OpenTofu version, and provider version.
+      placeholder: OpenTofu 1.12.1, provider 1.4.0
+    validations:
+      required: true
