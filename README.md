@@ -5,7 +5,7 @@
 
 Terraform provider that generates consistent, cloud-compliant resource names following Microsoft CAF, AWS WAF, and GCP naming conventions.
 
-> **This provider is moving.** Version 2 will be published as `secotron/resourcenamingtool` from the `SECOTRON/terraform-provider-resourcenamingtool` repository. It is not available yet. Version 1 stays here under `thomasgeens/resourcenamingtool`.
+> **This provider has moved.** New versions are published as [`secotron/resourcenamingtool`](https://registry.terraform.io/providers/secotron/resourcenamingtool/latest) from [SECOTRON/terraform-provider-resourcenamingtool](https://github.com/SECOTRON/terraform-provider-resourcenamingtool). Version 2 has breaking changes: follow the [upgrade guide](https://github.com/SECOTRON/terraform-provider-resourcenamingtool/blob/main/docs/guides/upgrade-v2.md). Version 1 stays available as `thomasgeens/resourcenamingtool`, and the instructions below describe version 1.
 
 ## Requirements
 
