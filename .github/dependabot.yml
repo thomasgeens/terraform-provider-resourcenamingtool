@@ -1,33 +1,50 @@
-# See GitHub's documentation for more information on this file:
-# https://docs.github.com/en/code-security/supply-chain-security/keeping-your-dependencies-updated-automatically/configuration-options-for-dependency-updates
+# Weekly dependency updates with a 7-day cooldown.
+# Commit prefixes decide release impact (see CONTRIBUTING.md):
+#   fix(deps)  -> shipped in the provider binary, produces a patch release
+#   ci(deps)   -> CI or tooling only, no release
 version: 2
 updates:
-  # Maintain dependencies for Go modules
   - package-ecosystem: gomod
     directory: /
     schedule:
-      # Check for updates to Go modules every weekday
-      interval: daily
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: fix
+      include: scope
+    labels: [dependencies, go]
     groups:
-      go-dependencies:
-        patterns:
-          - "*"
+      go:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
   - package-ecosystem: gomod
     directory: /tools
     schedule:
-      interval: daily
+      interval: weekly
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: ci
       include: scope
+    labels: [dependencies, go]
     groups:
-      go-tools:
-        patterns:
-          - "*"
+      tools:
+        patterns: ["*"]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci
+      include: scope
+    labels: [dependencies, github-actions]
     groups:
-      github-actions:
-        patterns:
-          - "*"
+      actions:
+        patterns: ["*"]

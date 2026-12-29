@@ -12,55 +12,32 @@ This installs all required tools (`go`, `terraform`, `golangci-lint`, `gh`, `tru
 
 ## Commit conventions
 
-This repo uses [Conventional Commits](https://www.conventionalcommits.org). Commitlint enforces this via a Trunk pre-commit hook after `make setup`.
+[Conventional Commits](https://www.conventionalcommits.org), Angular style: `type(scope): description`. The PR title is checked in CI, and commit messages drive the changelog and the version.
 
-| Type                                     | Triggers release |
-| ---------------------------------------- | ---------------- |
-| `feat`                                   | minor            |
-| `fix`, `perf`, `revert`, `docs`, `chore` | patch            |
-| `build`                                  | minor            |
-| `style`, `test`, `ci`                    | none             |
-| `BREAKING CHANGE` footer                 | major            |
+| Type                                              | Release |
+| ------------------------------------------------- | ------- |
+| `feat`                                            | minor   |
+| `fix`, `perf`, `revert`, `refactor`, `chore`      | patch   |
+| `docs`, `ci`, `test`, `build`                     | none    |
+| `!` after the type, or a `BREAKING CHANGE` footer | major   |
 
-## Branching strategy
+Changes under `.github/`, `.trunk/`, `.vscode/`, `tools/` and `specs/` never cut a release. Dependencies shipped in the binary are updated as `fix(deps)`.
 
-| Branch       | Purpose                                     |
-| ------------ | ------------------------------------------- |
-| `main`       | Stable releases — merge here for production |
-| `beta`       | Beta pre-releases (`v1.0.0-beta.1`)         |
-| `alpha`      | Alpha pre-releases (`v1.0.0-alpha.1`)       |
-| `next`       | Next minor pre-releases (`v1.1.0-next.1`)   |
-| `next-major` | Next major pre-releases (`v2.0.0-next.1`)   |
+## Pull requests
+
+Branch from `main`. The `CI gate` check must pass. Merge with rebase (preferred) or squash.
 
 ## Releases
 
-Releases are fully automated via [semantic-release](https://semantic-release.gitbook.io) and [GoReleaser](https://goreleaser.com).
+[release-please](https://github.com/googleapis/release-please) keeps a release PR open from the commits on `main`. Merging it updates `CHANGELOG.md`, creates the tag (`vX.Y.Z`) and a draft release. [GoReleaser](https://goreleaser.com) then builds, signs, uploads and publishes it.
 
-### Stable release
+For a pre-release, add a `Release-As: 2.0.0-beta.1` footer to a commit on `main`. Open-ended constraints like `~> 1.0` never select a pre-release; users pin it exactly.
 
-Merge a PR into `main`. Semantic-release analyzes commit messages since the last tag and creates a new version tag if warranted. GoReleaser builds and publishes to GitHub Releases and the [Terraform Registry](https://registry.terraform.io/providers/thomasgeens/resourcenamingtool).
+Repository settings needed:
 
-### Pre-release
-
-1. Create a pre-release branch (e.g. `beta`) off `main` if it doesn't exist.
-2. Merge feature PRs into that branch instead of `main`.
-3. Semantic-release creates pre-release tags automatically (e.g. `v1.0.0-beta.1`).
-4. GoReleaser publishes a GitHub pre-release.
-
-Pre-release versions are available on the Terraform Registry but are not selected by open-ended version constraints (`~> 1.0`). Users must pin explicitly:
-
-```hcl
-terraform {
-  required_providers {
-    resourcenamingtool = {
-      source  = "thomasgeens/resourcenamingtool"
-      version = "1.0.0-beta.1"
-    }
-  }
-}
-```
-
-When the pre-release is stable, merge the pre-release branch into `main` to cut a stable release.
+- secrets `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE`, variable `GPG_FINGERPRINT`
+- secret `RELEASE_TOKEN`: a fine-grained token for this repository with contents and pull request write access. Without it the release PR does not trigger CI.
+- the rulesets in [`.github/rulesets/`](.github/rulesets)
 
 ## Running tests
 
